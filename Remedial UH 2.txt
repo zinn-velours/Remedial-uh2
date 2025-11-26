@@ -1,0 +1,109 @@
+import java.util.ArrayList;
+
+class Produk {
+    protected String name;
+    protected double price;
+
+    public Produk(String name, double price) {
+        this.name = name;
+        this.price = price;
+    }
+
+    public double getTotalPrice() {
+        return price;
+    }
+
+    public String getType() {
+        return "Product";
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+}
+
+class Food extends Produk {
+    public Food(String name, double price) {
+        super(name, price);
+    }
+
+    @Override
+    public double getTotalPrice() {
+        return price * 0.9;  // diskon 10%
+    }
+
+    @Override
+    public String getType() {
+        return "Food";
+    }
+}
+
+class Drink extends Produk {
+    public Drink(String name, double price) {
+        super(name, price);
+    }
+
+    @Override
+    public double getTotalPrice() {
+        return price * 1.05; // pajak 5%
+    }
+
+    @Override
+    public String getType() {
+        return "Drink";
+    }
+}
+
+class Snack extends Produk {
+    public Snack(String name, double price) {
+        super(name, price);
+    }
+
+    @Override
+    public double getTotalPrice() {
+        double discounted = price * 0.95; // diskon 5%
+        return discounted * 1.02;         // pajak 2% setelah diskon
+    }
+
+    @Override
+    public String getType() {
+        return "Snack";
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        ArrayList<Produk> products = new ArrayList<>();
+
+        // Tambahkan produk
+        products.add(new Food("Nasi Goreng", 15000));
+        products.add(new Drink("Es Teh", 5000));
+        products.add(new Snack("Keripik Kentang", 10000));
+        products.add(new Food("Ayam Bakar", 20000));
+        products.add(new Drink("Jus Jeruk", 8000));
+        products.add(new Snack("Cokelat", 12000));
+
+        double total = 0;
+
+        System.out.println("Daftar Belanja:");
+        System.out.println("--------------------------------------------------");
+        System.out.printf("%-15s %-10s %-12s %-12s%n",
+                "Nama Barang", "Jenis", "Harga Asli", "Harga Akhir");
+        System.out.println("--------------------------------------------------");
+
+        for (Produk p : products) {
+            double hargaAkhir = p.getTotalPrice();
+            total += hargaAkhir;
+            System.out.printf("%-15s %-10s %-12.0f %-12.0f%n",
+                    p.getName(), p.getType(), p.getPrice(), hargaAkhir);
+        }
+
+        System.out.println("--------------------------------------------------");
+        System.out.printf("Total Seluruh Belanja: %.0f%n", total);
+    }
+}
